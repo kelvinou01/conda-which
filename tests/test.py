@@ -151,3 +151,8 @@ def test_symlink(temp_set_conda_envs_list):
     assert fullpath == symlink_path
     assert prefix == normal
     assert packages == ["flask-1.0.0-pyhd8ed1ab_0"]
+
+
+def test_conda_subcommands():
+    (subcommand,) = conda_which.conda_subcommands()
+    assert subcommand.name == "which"
