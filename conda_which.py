@@ -8,6 +8,7 @@ from json.decoder import JSONDecodeError
 import conda.plugins
 from conda import CondaError
 from conda.core.envs_manager import list_all_known_prefixes
+from conda.plugins.types import CondaSubcommand
 from termcolor import colored
 
 logger = logging.getLogger(__name__)
@@ -188,7 +189,7 @@ def build_parser():
 
 @conda.plugins.hookimpl
 def conda_subcommands():
-    yield conda.plugins.CondaSubcommand(
+    yield CondaSubcommand(
         name="which",
         action=command,
         summary=PLUGIN_DESCRIPTION,
